@@ -1,0 +1,31 @@
+Level
+{
+    name = Hallway Switch,
+    description = A spacious hallway. Route both containers to their designated spots.,
+    rows = 6,
+    col = 7,
+    offset = 36,
+    grid = full,
+    align = center
+}
+
+Player {4,2}
+
+Boxes
+{
+    (2,2),
+    (2,4),
+}
+
+Targets
+{
+    (1,2),
+    (3,4),
+}
+
+Walls
+{
+    (0,0), (0,1), (0,2), (0,3), (0,4), (0,5), (0,6), (1,0),
+    (1,6), (2,0), (2,6), (3,0), (3,6), (4,0), (4,6), (5,0),
+    (5,1), (5,2), (5,3), (5,4), (5,5), (5,6),
+}

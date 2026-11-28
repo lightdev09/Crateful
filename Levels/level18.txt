@@ -1,0 +1,33 @@
+Level
+{
+    name = Alcove Sorter,
+    description = Three containers in an open hall. Maneuver each one into its alcove.,
+    rows = 6,
+    col = 8,
+    offset = 36,
+    grid = full,
+    align = center
+}
+
+Player {3,3}
+
+Boxes
+{
+    (2,3),
+    (2,4),
+    (3,4),
+}
+
+Targets
+{
+    (1,2),
+    (1,5),
+    (4,4),
+}
+
+Walls
+{
+    (0,0), (0,1), (0,2), (0,3), (0,4), (0,5), (0,6), (0,7),
+    (1,0), (1,7), (2,0), (2,7), (3,0), (3,7), (4,0), (4,7),
+    (5,0), (5,1), (5,2), (5,3), (5,4), (5,5), (5,6), (5,7),
+}

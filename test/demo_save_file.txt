@@ -1,0 +1,20 @@
+Level
+{
+    name = Level2,
+    rows = 10,
+    col = 9,
+    offset = 40,
+    grid = full,
+    align = center,
+}
+
+player {2,6}
+boxes{
+    (2,7), (9,0)
+}
+walls
+{
+    (1,2),
+    (3,4),
+}
+

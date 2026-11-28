@@ -1,0 +1,28 @@
+Level
+{
+    name = First Steps,
+    description = Learn the basics of crate handling. Push the container straight into the target bay.,
+    rows = 3,
+    col = 5,
+    offset = 36,
+    grid = full,
+    align = center
+}
+
+Player {1,1}
+
+Boxes
+{
+    (1,2),
+}
+
+Targets
+{
+    (1,3),
+}
+
+Walls
+{
+    (0,0), (0,1), (0,2), (0,3), (0,4), (1,0), (1,4), (2,0),
+    (2,1), (2,2), (2,3), (2,4),
+}

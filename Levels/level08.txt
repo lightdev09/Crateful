@@ -1,0 +1,32 @@
+Level
+{
+    name = Crossroads,
+    description = An open intersection. Sequence your moves so neither crate gets blocked.,
+    rows = 6,
+    col = 9,
+    offset = 36,
+    grid = full,
+    align = center
+}
+
+Player {3,4}
+
+Boxes
+{
+    (2,3),
+    (2,5),
+}
+
+Targets
+{
+    (3,2),
+    (3,6),
+}
+
+Walls
+{
+    (0,2), (0,3), (0,4), (0,5), (0,6), (1,0), (1,1), (1,2),
+    (1,6), (1,7), (1,8), (2,0), (2,8), (3,0), (3,8), (4,0),
+    (4,1), (4,2), (4,6), (4,7), (4,8), (5,2), (5,3), (5,4),
+    (5,5), (5,6),
+}

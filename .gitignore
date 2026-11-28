@@ -1,0 +1,28 @@
+# Build outputs
+build/
+out/
+cmake-build-*/
+Output/
+*.exe
+*.dll
+*.obj
+*.o
+*.pdb
+*.ilk
+
+# IDE & language server caches
+.cache/
+.vscode/
+.vs/
+*.user
+compile_commands.json
+
+# Local player progress
+completed_levels.txt
+
+# Local reference documentation
+docs/
+
+# OS metadata
+.DS_Store
+Thumbs.db
