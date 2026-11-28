@@ -1,25 +1,40 @@
-# Crateful
+<p align="center">
+  <img src="assets/icon.png" alt="Crateful Icon" width="420" />
+</p>
 
-![C++17](https://img.shields.io/badge/C%2B%2B-17-blue?style=flat-square)
-![Raylib](https://img.shields.io/badge/Raylib-5.5-red?style=flat-square)
-![CMake](https://img.shields.io/badge/CMake-3.20%2B-064F8C?style=flat-square)
-![Levels](https://img.shields.io/badge/Levels-50-F8B918?style=flat-square)
-![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey?style=flat-square)
+<h1 align="center">Crateful</h1>
 
-**Crateful** is an industrial sci-fi themed Sokoban puzzle game written in modern **C++17** using **Raylib** and **CMake**. Guide industrial containers across factory floors onto designated target bays across **50 progressively ranked levels**, from introductory single-crate tutorials to classic 1982 Thinking Rabbit master puzzles.
+<p align="center">
+  An industrial-themed Sokoban crate-pushing puzzle game built in C++17 and Raylib.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/C%2B%2B-17-blue?style=flat-square" alt="C++17" />
+  <img src="https://img.shields.io/badge/Raylib-5.5-red?style=flat-square" alt="Raylib 5.5" />
+  <img src="https://img.shields.io/badge/CMake-3.20%2B-064F8C?style=flat-square" alt="CMake 3.20+" />
+  <img src="https://img.shields.io/badge/Levels-50-F8B918?style=flat-square" alt="50 Levels" />
+  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey?style=flat-square" alt="Platform" />
+</p>
 
 ---
 
-## Features
+## About Crateful
 
-- **50 Progressive Levels Across 5 Difficulty Tiers**: Carefully ordered campaign spanning Easy, Normal, Medium, Hard, and Classic Sokoban master puzzles.
-- **Paginated Level Selector**: Dynamically scans `Levels/*.txt` at runtime, parses level names and descriptions, organizes levels into a 3x5 paginated grid (15 levels per page), and highlights completed stages with a checkmark badge.
-- **Persistent Progress Tracking**: Completed level names are stored externally in `completed_levels.txt`, keeping player save state completely separate from level definition files.
-- **3-Move Undo System**: Snapshots player coordinates, facing direction, container positions, and move counts before each move so you can roll back up to your last 3 moves via the HUD button or keyboard shortcuts.
-- **In-Game HUD Overlay**: Live moves counter (top-left) paired with quick-access Undo (with remaining count badge), Restart, and Pause buttons (top-right).
-- **Complete Menu Suite**: Styled Main Menu, Level Selector, Pause Menu, Victory Screen (with Home, Next Level, and Replay actions), and Credits Screen.
-- **Responsive Viewport Scaling**: Supports dynamic window resizing from compact windowed mode (`800x450`) up to full-screen maximized displays, automatically adapting tile sizes and UI layouts.
-- **Custom Data-Driven Level Format**: Plain-text `.txt` puzzle format parsed at runtime so new custom levels can be added simply by placing a file inside `Levels/`.
+**Crateful** is a grid-based Sokoban puzzle game set inside a sci-fi factory warehouse. You play as a floor operator tasked with pushing heavy industrial containers onto designated hazard-striped target bays.
+
+The campaign includes **50 levels** arranged in progressive difficulty—starting with quick single-crate warmups and gradually moving through tight corridors, multi-room transfers, and complex staging vaults before culminating in classic 1982 Sokoban master puzzles.
+
+---
+
+## How to Play
+
+1. **Goal:** Push every crate in the room onto a marked target bay to complete the level.
+2. **Push Only:** You can push crates forward one tile at a time, but you **cannot pull** them and you **cannot push two crates at once**.
+3. **Avoid Deadlocks:** Think ahead before pushing a crate against a wall or into a corner—once wedged into a dead end away from a target, it cannot be pulled back out.
+4. **Undo & Restart:**
+   - Made a mistake? Press **`Z`** or **`U`** (or click the **Undo** button in the top-right HUD) to rewind up to your last **3 moves**.
+   - Stuck in a deadlock? Press **`R`** (or click **Restart**) to reset the room instantly.
+5. **Track Progress:** Cleared levels are marked with a checkmark in the Level Selector and saved automatically between sessions.
 
 ---
 
@@ -48,7 +63,7 @@
 
 ## Level Progression
 
-All 50 levels reside in `Levels/` (`level01.txt` through `level50.txt`) and are automatically indexed into 4 pages in the Level Selector:
+All 50 levels reside in `Levels/` (`level01.txt` through `level50.txt`) and are organized across 4 pages in the Level Selector:
 
 | Range | Tier | Description |
 | :--- | :--- | :--- |
@@ -62,16 +77,16 @@ All 50 levels reside in `Levels/` (`level01.txt` through `level50.txt`) and are 
 
 ## Architecture & Design
 
-Crateful separates core puzzle state, grid rendering, level I/O, and UI screens into clean, modular components:
+Crateful separates core puzzle state, grid rendering, level I/O, and UI screens into modular components:
 
 - **Game State Machine (`Game`)**: Coordinates transitions across `MAIN_MENU`, `SELECTOR`, `RUNNING`, `PAUSED`, `CREDITS`, and `VICTORY` states while managing the active `std::optional<Level>` instance and HUD overlay.
-- **Callback-Driven UI Screens (`UI/`)**: Each screen (`MainMenu`, `LevelSelector`, `PauseMenu`, `VictoryScreen`, `CreditScreen`) encapsulates its own layout, asset rendering, and hover/click handling, communicating back to `Game` exclusively via `std::function` callbacks.
+- **Callback-Driven UI Screens (`UI/`)**: Each screen (`MainMenu`, `LevelSelector`, `PauseMenu`, `VictoryScreen`, `CreditScreen`) encapsulates its own layout, rendering, and input handling, communicating with `Game` via `std::function` callbacks.
 - **Grid & Entity Separation (`Level`, `Crateful::Grid`, `Player`, `Box`)**:
-  - `Player` validates movement by invoking a callback registered by `Level`.
-  - `Level` checks wall/boundary collision against `Crateful::Grid`, resolves single-crate push physics against `boxEntities`, and evaluates victory dynamically by checking whether every crate occupies a `CellType::TARGET` cell.
-- **Flood-Fill Room Detection**: During `Level::loadLevel()`, a breadth-first flood fill radiates from player, crate, and target tiles to distinguish playable interior floor tiles (`CellType::FLOOR`) from surrounding void (`CellType::EMPTY`).
-- **Snapshot-Based Undo History**: Before processing movement input each frame, `Level` captures a lightweight `LevelSnapshot` (player position/facing, crate coordinates, and move count). Successful moves push onto a bounded `std::vector<LevelSnapshot>` capped at 3 entries.
-- **Automatic Relative Path Resolution**: Both textures/fonts and level files resolve across common working directory layouts (project root, `build/`, or `build/bin/`).
+  - `Player` validates movement through a callback registered by `Level`.
+  - `Level` checks wall/boundary collision against `Crateful::Grid`, resolves single-crate push physics against `boxEntities`, and evaluates victory by checking whether every crate sits on a `CellType::TARGET` cell.
+- **Flood-Fill Room Detection**: During `Level::loadLevel()`, a breadth-first flood fill radiates from player, crate, and target tiles to separate playable interior floors (`CellType::FLOOR`) from surrounding void (`CellType::EMPTY`).
+- **Snapshot-Based Undo History**: Before processing movement each frame, `Level` captures a lightweight `LevelSnapshot` (player position/facing, crate coordinates, and move count), keeping up to the last 3 moves.
+- **External Progress Storage**: Completed level names are stored in `completed_levels.txt` rather than inside the level `.txt` files.
 
 ---
 
@@ -79,7 +94,7 @@ Crateful separates core puzzle state, grid rendering, level I/O, and UI screens 
 
 ```text
 Crateful/
-├── assets/                     # Game sprites, textures, UI packs, and Oxanium fonts
+├── assets/                     # Game sprites, textures, icon.ico, UI packs, and Oxanium fonts
 ├── Levels/                     # 50 progressive level files (level01.txt - level50.txt)
 ├── src/
 │   ├── Box/                    # Crate entity state and rendering (Box.hpp / Box.cpp)
@@ -92,6 +107,7 @@ Crateful/
 │   └── main.cpp                # Application entry point and Raylib window setup
 ├── test/                       # Sample test level and save file fixtures
 ├── CMakeLists.txt              # CMake build configuration (auto-fetches Raylib 5.5)
+├── crateful.rc                 # Windows resource script (application icon & version metadata)
 ├── Credit.md                   # Project and asset attributions
 ├── .gitignore                  # Git ignore rules for build artifacts and local progress
 └── README.md                   # Project documentation
@@ -159,7 +175,7 @@ Walls
    ```bash
    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
    ```
-   *(If Raylib is already installed on your system, you can skip downloading it by passing `-DUSE_SYSTEM_RAYLIB=ON`.)*
+   *(If Raylib is already installed on your system, pass `-DUSE_SYSTEM_RAYLIB=ON` to skip downloading it.)*
 
 3. **Build the executable:**
    ```bash
