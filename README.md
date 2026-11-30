@@ -234,7 +234,7 @@ Walls
 - **Tileset & Environment Assets:**
   - *Circuit Foundry – Pixel 2D Platformer Sci-Fi Factory Tileset (v1.1)* by [dotplays](https://dotplays.itch.io)
   - *Pixel Cyberpunk Interior* by dylestorm (`www.livingtheindie.com`)
-  - AI Art & Creative Design: GPT Image 2.0 & Gemini
+  - AI Art & Creative Design: GPT Image 2.0
 - **Typography:** Oxanium Font Family
 - **Framework:** [Raylib](https://www.raylib.com/) 5.5
 - **Classic Puzzles (Levels 42–50):** Inspired by the original 1982 Sokoban levels by Thinking Rabbit
