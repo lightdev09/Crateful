@@ -177,7 +177,7 @@ Walls
 
 ### Option 1: Precompiled Releases & Windows Installer
 
-- Head to [GitHub Releases](https://github.com/lightdev09/Crateful/releases) page for prepackaged Windows installer.
+- Head to [Crateful Release](https://github.com/lightdev09/Crateful/releases) page for prepackaged Windows installer.
 - Run the installer choose your desired path and let it do its job. Your game will be installed.
 
 ### Option 2: Build from Source (For Nerds)
