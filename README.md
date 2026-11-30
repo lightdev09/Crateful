@@ -229,7 +229,7 @@ Walls
 
 ## Credits
 
-- **Codes & Systems:** lightdev09
+- **Codes & Systems:** ME :)
 - **UI:** gemini 3.8
 - **Tileset & Environment Assets:**
   - *Circuit Foundry – Pixel 2D Platformer Sci-Fi Factory Tileset (v1.1)* by [dotplays](https://dotplays.itch.io)
