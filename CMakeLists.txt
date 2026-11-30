@@ -65,6 +65,12 @@ if(WIN32)
     target_include_directories(${PROJECT_NAME} PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}
     )
+    set_target_properties(${PROJECT_NAME} PROPERTIES
+        WIN32_EXECUTABLE TRUE
+    )
+    if(MSVC)
+        target_link_options(${PROJECT_NAME} PRIVATE "/ENTRY:mainCRTStartup")
+    endif()
 endif()
 
 target_link_libraries(${PROJECT_NAME} PRIVATE

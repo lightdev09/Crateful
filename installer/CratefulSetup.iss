@@ -4,7 +4,7 @@
 
 #define MyAppName "Crateful"
 #define MyAppVersion "1.0.0"
-#define MyAppPublisher "lightdev09"
+#define MyAppPublisher "light"
 #define MyAppURL "https://github.com/lightdev09/Crateful"
 #define MyAppExeName "Crateful.exe"
 #define MinGWBin "C:\mingw64\bin"
