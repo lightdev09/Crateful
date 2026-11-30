@@ -181,7 +181,12 @@ Walls
 - **CMake 3.20** or higher
 - **Git** (used automatically by CMake `FetchContent` to download Raylib 5.5)
 
-### Option 1: Build from Source (Recommended)
+### Option 1: Precompiled Releases & Windows Installer
+
+- Head to [GitHub Releases](https://github.com/lightdev09/Crateful/releases) page for prepackaged Windows installer.
+- Run the installer choose your desired path and let it do its job. Your game will be installed.
+
+### Option 2: Build from Source (For Nerds)
 
 1. **Clone the repository:**
    ```bash
@@ -211,10 +216,6 @@ Walls
      ./build/bin/Crateful
      ```
 
-### Option 2: Precompiled Releases & Windows Installer
-
-- Check the [GitHub Releases](https://github.com/lightdev09/Crateful/releases) page for prepackaged Windows installers once published.
-- To build the Windows installer yourself after compiling `Crateful.exe`, open `installer/CratefulSetup.iss` in **Inno Setup 6** and compile it. The installer packages the game into:
   ```text
   Crateful/
   ├── Crateful.exe
