@@ -26,6 +26,22 @@ The campaign includes **50 levels** arranged in progressive difficulty—startin
 
 ---
 
+## Gameplay & Screenshots
+
+<p align="center">
+  <img src="assets/Showcase/Videos/gameplay.gif" alt="Crateful Gameplay" width="760" />
+</p>
+
+| Main Menu | Level Selector |
+| :---: | :---: |
+| ![Main Menu](assets/Showcase/Screnshots/Mainmenu.png) | ![Level Selector](assets/Showcase/Screnshots/levels.png) |
+
+| Gameplay & HUD | Victory Screen |
+| :---: | :---: |
+| ![Gameplay](assets/Showcase/Screnshots/play.png) | ![Victory Screen](assets/Showcase/Screnshots/win.png) |
+
+---
+
 ## How to Play
 
 1. **Goal:** Push every crate in the room onto a marked target bay to complete the level.
@@ -86,7 +102,7 @@ Crateful separates core puzzle state, grid rendering, level I/O, and UI screens 
   - `Level` checks wall/boundary collision against `Crateful::Grid`, resolves single-crate push physics against `boxEntities`, and evaluates victory by checking whether every crate sits on a `CellType::TARGET` cell.
 - **Flood-Fill Room Detection**: During `Level::loadLevel()`, a breadth-first flood fill radiates from player, crate, and target tiles to separate playable interior floors (`CellType::FLOOR`) from surrounding void (`CellType::EMPTY`).
 - **Snapshot-Based Undo History**: Before processing movement each frame, `Level` captures a lightweight `LevelSnapshot` (player position/facing, crate coordinates, and move count), keeping up to the last 3 moves.
-- **External Progress Storage**: Completed level names are stored in `completed_levels.txt` rather than inside the level `.txt` files.
+- **External Progress Storage**: Completed level names are stored externally in `data/completed_levels.txt` (for installed builds) or `completed_levels.txt` (in development) rather than inside the level `.txt` files.
 
 ---
 
@@ -94,7 +110,9 @@ Crateful separates core puzzle state, grid rendering, level I/O, and UI screens 
 
 ```text
 Crateful/
-├── assets/                     # Game sprites, textures, icon.ico, UI packs, and Oxanium fonts
+├── assets/                     # Game sprites, textures, icon.ico, UI packs, Oxanium fonts, and Showcase media
+├── installer/
+│   └── CratefulSetup.iss       # Inno Setup 6 Windows installer script
 ├── Levels/                     # 50 progressive level files (level01.txt - level50.txt)
 ├── src/
 │   ├── Box/                    # Crate entity state and rendering (Box.hpp / Box.cpp)
@@ -193,9 +211,18 @@ Walls
      ./build/bin/Crateful
      ```
 
-### Option 2: Precompiled Releases
+### Option 2: Precompiled Releases & Windows Installer
 
-Check the [GitHub Releases](https://github.com/lightdev09/Crateful/releases) page for prepackaged Windows installers or builds once published.
+- Check the [GitHub Releases](https://github.com/lightdev09/Crateful/releases) page for prepackaged Windows installers once published.
+- To build the Windows installer yourself after compiling `Crateful.exe`, open `installer/CratefulSetup.iss` in **Inno Setup 6** and compile it. The installer packages the game into:
+  ```text
+  Crateful/
+  ├── Crateful.exe
+  ├── assets/
+  └── data/
+      ├── levels/
+      └── completed_levels.txt
+  ```
 
 ---
 

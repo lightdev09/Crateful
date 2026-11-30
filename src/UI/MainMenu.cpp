@@ -17,6 +17,17 @@ namespace {
     constexpr Rectangle logoContentRec = { 652.0f, 26.0f, 817.0f, 656.0f };
 
     std::string resolveAssetPath(const std::string& filename) {
+        const char* appDir = GetApplicationDirectory();
+        if (appDir && appDir[0] != '\0') {
+            std::string appBase(appDir);
+            if (appBase.back() != '/' && appBase.back() != '\\') {
+                appBase += '/';
+            }
+            std::string appAsset = appBase + "assets/" + filename;
+            if (FileExists(appAsset.c_str())) {
+                return appAsset;
+            }
+        }
         const char* prefixes[] = {
             "assets/",
             "../assets/",

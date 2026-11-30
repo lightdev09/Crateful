@@ -10,7 +10,30 @@
 #include <string>
 #include <vector>
 
-std::string texturePath = "assets/game_sprite.png";
+namespace {
+std::string resolveAssetPath(const std::string &filename) {
+  const char *appDir = GetApplicationDirectory();
+  if (appDir && appDir[0] != '\0') {
+    std::string appBase(appDir);
+    if (appBase.back() != '/' && appBase.back() != '\\') {
+      appBase += '/';
+    }
+    std::string appAsset = appBase + "assets/" + filename;
+    if (FileExists(appAsset.c_str())) {
+      return appAsset;
+    }
+  }
+  const char *prefixes[] = {"assets/", "../assets/", "../../assets/",
+                            "../../../assets/"};
+  for (const char *pre : prefixes) {
+    std::string full = std::string(pre) + filename;
+    if (FileExists(full.c_str())) {
+      return full;
+    }
+  }
+  return "assets/" + filename;
+}
+} // namespace
 
 std::string trim(const std::string &str) {
   size_t first = str.find_first_not_of(" \t\r\n");
@@ -172,48 +195,27 @@ Level Level::loadLevel(fs::path filepath) {
     }
   }
 
-  Image img = LoadImage(texturePath.c_str());
-  //ImageColorTransparent(&img, Color{25, 26, 32, 255});
-  gameTexture = LoadTextureFromImage(img);
-  UnloadImage(img);
-
-  const char* containerPaths[] = {
-      "assets/container.png",
-      "../assets/container.png",
-      "../../assets/container.png",
-      "../../../assets/container.png"
-  };
-  for (const char* cp : containerPaths) {
-    if (FileExists(cp)) {
-      containerTexture = LoadTexture(cp);
-      break;
-    }
+  std::string spritePath = resolveAssetPath("game_sprite.png");
+  if (FileExists(spritePath.c_str())) {
+    Image img = LoadImage(spritePath.c_str());
+    //ImageColorTransparent(&img, Color{25, 26, 32, 255});
+    gameTexture = LoadTextureFromImage(img);
+    UnloadImage(img);
   }
 
-  const char* wallPaths[] = {
-      "assets/bgwall@4x.png",
-      "../assets/bgwall@4x.png",
-      "../../assets/bgwall@4x.png",
-      "../../../assets/bgwall@4x.png"
-  };
-  for (const char* wp : wallPaths) {
-    if (FileExists(wp)) {
-      wallTexture = LoadTexture(wp);
-      break;
-    }
+  std::string containerPath = resolveAssetPath("container.png");
+  if (FileExists(containerPath.c_str())) {
+    containerTexture = LoadTexture(containerPath.c_str());
   }
 
-  const char* floorPaths[] = {
-      "assets/floor.png",
-      "../assets/floor.png",
-      "../../assets/floor.png",
-      "../../../assets/floor.png"
-  };
-  for (const char* fp : floorPaths) {
-    if (FileExists(fp)) {
-      floorTexture = LoadTexture(fp);
-      break;
-    }
+  std::string wallPath = resolveAssetPath("bgwall@4x.png");
+  if (FileExists(wallPath.c_str())) {
+    wallTexture = LoadTexture(wallPath.c_str());
+  }
+
+  std::string floorPath = resolveAssetPath("floor.png");
+  if (FileExists(floorPath.c_str())) {
+    floorTexture = LoadTexture(floorPath.c_str());
   }
   
   Crateful::Grid levelgrid(col, row, offset);

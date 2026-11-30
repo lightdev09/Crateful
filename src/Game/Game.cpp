@@ -7,6 +7,17 @@ namespace {
 constexpr Rectangle restartIcon = {1079.0f, 271.0f, 122.0f, 130.0f};
 
 std::string resolveAssetPath(const std::string &filename) {
+  const char *appDir = GetApplicationDirectory();
+  if (appDir && appDir[0] != '\0') {
+    std::string appBase(appDir);
+    if (appBase.back() != '/' && appBase.back() != '\\') {
+      appBase += '/';
+    }
+    std::string appAsset = appBase + "assets/" + filename;
+    if (FileExists(appAsset.c_str())) {
+      return appAsset;
+    }
+  }
   const char *prefixes[] = {"", "assets/", "../assets/", "../../assets/",
                             "../../../assets/"};
   for (const char *pre : prefixes) {
@@ -19,7 +30,36 @@ std::string resolveAssetPath(const std::string &filename) {
 }
 
 std::string resolveLevelPath(const std::string &filename) {
-  const char *prefixes[] = {"", "test/", "../test/", "../../test/",
+  const char *appDir = GetApplicationDirectory();
+  if (appDir && appDir[0] != '\0') {
+    std::string appBase(appDir);
+    if (appBase.back() != '/' && appBase.back() != '\\') {
+      appBase += '/';
+    }
+    const char *appPrefixes[] = {"", "data/levels/", "Data/levels/", "Levels/"};
+    for (const char *pre : appPrefixes) {
+      std::string full = appBase + pre + filename;
+      if (FileExists(full.c_str())) {
+        return full;
+      }
+    }
+  }
+  const char *prefixes[] = {"",
+                            "data/levels/",
+                            "../data/levels/",
+                            "../../data/levels/",
+                            "../../../data/levels/",
+                            "Data/levels/",
+                            "../Data/levels/",
+                            "../../Data/levels/",
+                            "../../../Data/levels/",
+                            "Levels/",
+                            "../Levels/",
+                            "../../Levels/",
+                            "../../../Levels/",
+                            "test/",
+                            "../test/",
+                            "../../test/",
                             "../../../test/"};
   for (const char *pre : prefixes) {
     std::string full = std::string(pre) + filename;

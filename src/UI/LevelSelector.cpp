@@ -23,6 +23,17 @@ std::string trimStr(const std::string &str) {
 }
 
 std::string resolveAssetPath(const std::string &filename) {
+  const char *appDir = GetApplicationDirectory();
+  if (appDir && appDir[0] != '\0') {
+    std::string appBase(appDir);
+    if (appBase.back() != '/' && appBase.back() != '\\') {
+      appBase += '/';
+    }
+    std::string appAsset = appBase + "assets/" + filename;
+    if (FileExists(appAsset.c_str())) {
+      return appAsset;
+    }
+  }
   const char *prefixes[] = {"", "assets/", "../assets/", "../../assets/",
                             "../../../assets/"};
   for (const char *pre : prefixes) {
@@ -228,15 +239,49 @@ LevelSelector::~LevelSelector() {
   }
 }
 
-std::string getCompletedLevelsFilePath() {
-  const char *prefixes[] = {"", "../", "../../", "../../../"};
-  for (const char *pre : prefixes) {
-    std::string dir = std::string(pre) + "Levels";
-    if (DirectoryExists(dir.c_str())) {
-      return std::string(pre) + "completed_levels.txt";
+fs::path resolveLevelsDirectory() {
+  std::vector<fs::path> candidates;
+  const char *appDir = GetApplicationDirectory();
+  bool hasAppDir = (appDir && appDir[0] != '\0');
+
+  // 1. Packaged / installed layout: data/levels (next to executable first, then CWD)
+  if (hasAppDir) {
+    candidates.push_back(fs::path(appDir) / "data" / "levels");
+    candidates.push_back(fs::path(appDir) / "Data" / "levels");
+  }
+  candidates.emplace_back("data/levels");
+  candidates.emplace_back("Data/levels");
+  candidates.emplace_back("../data/levels");
+  candidates.emplace_back("../../data/levels");
+  candidates.emplace_back("../../../data/levels");
+
+  // 2. Development project layout fallback: Levels
+  candidates.emplace_back("Levels");
+  if (hasAppDir) {
+    candidates.push_back(fs::path(appDir) / "Levels");
+  }
+  candidates.emplace_back("../Levels");
+  candidates.emplace_back("../../Levels");
+  candidates.emplace_back("../../../Levels");
+
+  for (const auto &dir : candidates) {
+    if (fs::exists(dir) && fs::is_directory(dir)) {
+      return dir;
     }
   }
-  return "completed_levels.txt";
+  return {};
+}
+
+std::string getCompletedLevelsFilePath() {
+  fs::path levelsDir = resolveLevelsDirectory();
+  if (!levelsDir.empty()) {
+    return (levelsDir.parent_path() / "completed_levels.txt").string();
+  }
+  const char *appDir = GetApplicationDirectory();
+  if (appDir && appDir[0] != '\0') {
+    return (fs::path(appDir) / "data" / "completed_levels.txt").string();
+  }
+  return "data/completed_levels.txt";
 }
 
 void LevelSelector::loadCompletedLevels() {
@@ -260,6 +305,11 @@ void LevelSelector::markLevelCompleted(const std::string& levelName) {
   if (completedLevels.find(trimmed) == completedLevels.end()) {
     completedLevels.insert(trimmed);
     std::string path = getCompletedLevelsFilePath();
+    fs::path outPath(path);
+    if (outPath.has_parent_path()) {
+      std::error_code ec;
+      fs::create_directories(outPath.parent_path(), ec);
+    }
     std::ofstream file(path, std::ios::app);
     if (file.is_open()) {
       file << trimmed << "\n";
@@ -281,16 +331,7 @@ bool LevelSelector::isLevelCompleted(const std::string& levelName) const {
 void LevelSelector::scanLevels() {
   levels.clear();
 
-  const char *searchDirs[] = {"Levels", "../Levels", "../../Levels",
-                              "../../../Levels"};
-
-  std::string targetDir = "";
-  for (const char *dir : searchDirs) {
-    if (fs::exists(dir) && fs::is_directory(dir)) {
-      targetDir = dir;
-      break;
-    }
-  }
+  fs::path targetDir = resolveLevelsDirectory();
 
   if (!targetDir.empty()) {
     std::vector<fs::path> paths;

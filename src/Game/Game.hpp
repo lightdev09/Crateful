@@ -15,7 +15,7 @@ class Game {
 private:
     State gameState{State::MAIN_MENU};
     std::optional<Level> currentLevel;
-    std::string currentLevelPath{"Levels/level01.txt"};
+    std::string currentLevelPath{"data/levels/level01.txt"};
     MainMenu currenMenu;
     PauseMenu pauseMenu;
     CreditScreen creditScreen;

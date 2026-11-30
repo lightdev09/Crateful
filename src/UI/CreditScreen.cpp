@@ -11,6 +11,17 @@ constexpr Rectangle infoIcon = {388.0f, 270.0f, 140.0f, 134.0f};
 constexpr Rectangle homeIcon = {1379.0f, 275.0f, 133.0f, 126.0f};
 
 std::string resolveAssetPath(const std::string &filename) {
+  const char *appDir = GetApplicationDirectory();
+  if (appDir && appDir[0] != '\0') {
+    std::string appBase(appDir);
+    if (appBase.back() != '/' && appBase.back() != '\\') {
+      appBase += '/';
+    }
+    std::string appAsset = appBase + "assets/" + filename;
+    if (FileExists(appAsset.c_str())) {
+      return appAsset;
+    }
+  }
   const char *prefixes[] = {"assets/", "../assets/", "../../assets/",
                             "../../../assets/"};
   for (const char *pre : prefixes) {
