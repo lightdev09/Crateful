@@ -173,13 +173,7 @@ Walls
 
 ---
 
-## How to Build & Run
-
-### Prerequisites
-
-- A **C++17** compatible compiler (GCC / MinGW-w64, Clang, or MSVC)
-- **CMake 3.20** or higher
-- **Git** (used automatically by CMake `FetchContent` to download Raylib 5.5)
+## How to install
 
 ### Option 1: Precompiled Releases & Windows Installer
 
@@ -187,6 +181,12 @@ Walls
 - Run the installer choose your desired path and let it do its job. Your game will be installed.
 
 ### Option 2: Build from Source (For Nerds)
+
+### Prerequisites
+
+- A **C++17** compatible compiler (GCC / MinGW-w64, Clang, or MSVC)
+- **CMake 3.20** or higher
+- **Git** (used automatically by CMake `FetchContent` to download Raylib 5.5)
 
 1. **Clone the repository:**
    ```bash
