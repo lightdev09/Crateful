@@ -237,5 +237,3 @@ Walls
 - **Typography:** Oxanium Font Family
 - **Framework:** [Raylib](https://www.raylib.com/) 5.5
 - **Classic Puzzles (Levels 42–50):** Inspired by the original 1982 Sokoban levels by Thinking Rabbit
-
-See [Credit.md](Credit.md) for the full attribution list.
